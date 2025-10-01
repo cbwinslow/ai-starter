@@ -1,0 +1,12 @@
+
+[project]
+name = "ai-desktop-companion"
+version = "0.1.0"
+description = "Local-first AI desktop companion scaffold"
+authors = [{name="CBW", email="blaine.winslow@gmail.com"}]
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[tool.ruff]
+line-length = 100

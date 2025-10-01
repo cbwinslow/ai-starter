@@ -1,0 +1,14 @@
+
+[Unit]
+Description=AI Desktop Companion Daemon
+After=network.target
+
+[Service]
+WorkingDirectory=%h/ai-desktop-companion
+ExecStart=%h/ai-desktop-companion/.venv/bin/uvicorn companiond.main:app --host 0.0.0.0 --port 8077
+Restart=on-failure
+User=%i
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

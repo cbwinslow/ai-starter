@@ -1,0 +1,28 @@
+
+models:
+  router: "http://127.0.0.1:4000/v1"   # LiteLLM endpoint (optional)
+  default: "ollama:qwen2.5:7b-instruct"
+  fallbacks: ["ollama:llama3.1:8b-instruct"]
+
+data:
+  postgres_dsn: "postgresql://localhost/companion"
+  retention_days: 30
+  embeddings: "ollama:nomic-embed-text"
+
+telemetry:
+  prometheus:
+    url: "http://127.0.0.1:9090"
+  loki:
+    url: "http://127.0.0.1:3100"
+
+permissions:
+  mode: "suggest"   # observe|suggest|dry-run|apply
+  fs_write_allow:
+    - "~/projects/**"
+    - "/etc/nginx/sites-available/**"
+  commands_allow:
+    - "systemctl status *"
+    - "systemctl restart nginx"
+    - "git *"
+  network:
+    cloud_calls_allowed: false

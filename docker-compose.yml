@@ -1,0 +1,44 @@
+
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-companionpass}
+      POSTGRES_USER: ${POSTGRES_USER:-companion}
+      POSTGRES_DB: ${POSTGRES_DB:-companion}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+  litellm:
+    image: ghcr.io/berriai/litellm:main
+    restart: unless-stopped
+    environment:
+      LITELLM_LOG: info
+    ports:
+      - "4000:4000"
+  companion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      - db
+    command: bash -lc "pip install -r requirements.txt && uvicorn companiond.main:app --host 0.0.0.0 --port 8077"
+    ports:
+      - "8077:8077"
+volumes:
+  dbdata: {}
+  ollama: {}
